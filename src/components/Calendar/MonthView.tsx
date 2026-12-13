@@ -14,7 +14,7 @@ export function MonthView({ currentDate, onDayClick }: MonthViewProps) {
 
     return (
         <div className="month-grid">
-            {WEEKDAYS.map((d) => <div className="weekday">{d}</div>)}
+            {WEEKDAYS.map((d) => <div key={d} className="weekday">{d}</div>)}
             {days.map((day) => (
                 <DayCell
                     key={day.toISOString()}
