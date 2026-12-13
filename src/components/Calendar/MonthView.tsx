@@ -1,20 +1,21 @@
 import { isSameMonth, isToday } from "date-fns";
-import { getMonthGrid } from "../../utils/calendar";
+import { getMonthGrid, getWeekdayLabels } from "../../utils/calendar";
 import { DayCell } from "./DayCell";
-
-const WEEKDAYS = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"] as const;
+import type { WeekStart } from "../../types/calendar";
 
 interface MonthViewProps {
     currentDate: Date;
+    weekStart: WeekStart;
     onDayClick: (day: Date) => void;
 }
 
-export function MonthView({ currentDate, onDayClick }: MonthViewProps) {
-    const days = getMonthGrid(currentDate);
+export function MonthView({ currentDate, weekStart, onDayClick }: MonthViewProps) {
+    const weekdays =  getWeekdayLabels(weekStart)
+    const days = getMonthGrid(currentDate, weekStart);
 
     return (
         <div className="month-grid">
-            {WEEKDAYS.map((d) => <div key={d} className="weekday">{d}</div>)}
+            {weekdays.map((d) => <div key={d} className="weekday">{d}</div>)}
             {days.map((day) => (
                 <DayCell
                     key={day.toISOString()}

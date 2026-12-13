@@ -1,0 +1,1 @@
+export type WeekStart = 0 | 1; // 0 = dimanche, 1 = lundi
