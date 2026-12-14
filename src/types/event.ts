@@ -1,4 +1,5 @@
-export type EventColor = "blue" | "green" | "red" | "yellow"
+export const EVENT_COLORS = ["blue", "green", "red", "yellow"] as const;
+export type EventColor = (typeof EVENT_COLORS)[number];
 
 export interface CalendarEvent {
     id: string;

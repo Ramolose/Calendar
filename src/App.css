@@ -3,27 +3,32 @@
     margin: 2rem auto;
     font-family: system-ui;
 }
+
 .cal-header {
     display: flex;
     align-items: center;
     gap: 1rem;
     margin-bottom: 1rem;
 }
+
 .cal-header h2 {
     flex: 1;
     text-transform: capitalize;
     margin: 0;
 }
+
 .month-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
 }
+
 .weekday {
     text-align: center;
     font-weight: 600;
     padding: .5rem;
 }
+
 .day {
     min-height: 100px;
     padding: .4rem;
@@ -31,13 +36,67 @@
     border-radius: 6px;
     cursor: pointer;
 }
+
 .day:hover {
     background: #f5f5f5;
 }
+
 .muted {
     color: #bbb;
 }
+
 .today {
     border-color: #3b82f6;
     font-weight: 700;
+}
+.event {
+    font-size: .75rem;
+    padding: 2px 4px;
+    margin-top: 2px;
+    border-radius: 4px;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.event.blue {
+    background: #3b82f6;
+}
+.event.green {
+    background: #22c55e;
+}
+.event.red {
+    background: #ef4444;
+}
+.event.yellow {
+    color: black;
+    background: rgb(233, 233, 6);
+}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .4);
+    display: grid;
+    place-items: center;
+}
+.modal {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+.modal .row {
+    display: flex;
+    gap: .5rem;
+}
+.modal .row>* {
+    flex: 1;
+}
+.error {
+    color: #ef4444;
+    margin: 0;
+    font-size: .85rem;
 }
