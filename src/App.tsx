@@ -6,11 +6,15 @@ import "./App.css";
 import type { WeekStart } from "./types/calendar";
 import { EventModal } from "./components/EventModal/EventModal";
 import type { CalendarEvent } from "./types/event";
+import { useLocalStorage } from "./hooks/useLocalStorage";
+import { deserializeEvents } from "./utils/eventStorage";
 
 export default function App() {
     const [currentDate, setCurrentDate] = useState(new Date())
     const [weekStart, setWeekStart] = useState<WeekStart>(0);
-    const [events, setEvents] = useState<CalendarEvent[]>([]);
+    const [events, setEvents] = useLocalStorage<CalendarEvent[]>("calendar-events", [], {
+        deserialize: deserializeEvents,
+    })
     const [selectedDay, setSelectedDay] = useState<Date | null>(null)
 
     function addEvent(data: Omit<CalendarEvent, "id">) {
